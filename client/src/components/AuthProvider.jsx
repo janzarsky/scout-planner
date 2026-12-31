@@ -7,7 +7,7 @@ import {
   signInWithPopup,
   signOut,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { getClientFirestore } from "../FirestoreClient";
 import {
   createContext,
   useCallback,
@@ -33,7 +33,7 @@ export function AuthProvider({ children }) {
   }, [apiKey, authDomain, projectId]);
 
   const auth = useMemo(() => getAuth(app), [app]);
-  const db = useMemo(() => getFirestore(app), [app]);
+  const db = useMemo(() => getClientFirestore(app), [app]);
   const provider = useMemo(() => new GoogleAuthProvider(), []);
 
   const [user, setUser] = useState(null);

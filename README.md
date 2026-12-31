@@ -10,5 +10,7 @@ You can try it at https://harmac.cz
 ```
 FIRESTORE_EMULATOR_HOST="127.0.0.1:8080"
 ```
-4) Install dependencies using `npm ci` command.
-5) Run the app using `npm start` command.
+3) From the repository root, install dependencies with `npm ci -w common -w client`.
+4) Start the development server with `npm start -w client` and open http://localhost:3000. Restart the server after changing `client/.env.local`.
+
+Only Firestore uses this emulator. Firebase Authentication and Cloud Functions still use their configured services. The production build ignores `FIRESTORE_EMULATOR_HOST`.
