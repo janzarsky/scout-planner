@@ -1,6 +1,7 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { BlockDroppables, getBlockDroppablesData } from "./Droppables";
+import { getTimeColumns } from "../helpers/TimetableSettings";
 import Program from "./Program";
 import { getRect, groupProgramsToBlocks } from "../helpers/TimetableUtils";
 import { useMemo } from "react";
@@ -8,7 +9,7 @@ import { DEFAULT_WIDTH, useGetSettingsQuery } from "../store/settingsApi";
 import { useGetProgramsQuery } from "../store/programsApi";
 import { level } from "@scout-planner/common/level";
 
-export function Blocks({ settings, violations }) {
+export function Blocks({ settings, violations, printView }) {
   const { table, userLevel } = useSelector((state) => state.auth);
   const { data: programs, isSuccess: programsLoaded } =
     useGetProgramsQuery(table);
@@ -19,7 +20,7 @@ export function Blocks({ settings, violations }) {
   );
 
   return data.map((block) => (
-    <Block key={block.key} rect={block.rect}>
+    <Block printView={printView} key={block.key} rect={block.rect}>
       {block.programs.map(({ key, rect, program, violations }) => (
         <Program
           key={key}
@@ -35,7 +36,7 @@ export function Blocks({ settings, violations }) {
   ));
 }
 
-export function Block({ rect, children }) {
+export function Block({ rect, children, printView = false }) {
   const { table } = useSelector((state) => state.auth);
   const { data: settings, isSuccess: settingsLoaded } =
     useGetSettingsQuery(table);
@@ -49,12 +50,7 @@ export function Block({ rect, children }) {
         gridRowStart: rect.y + 2,
         gridColumnEnd: "span " + rect.width,
         gridRowEnd: "span " + rect.height,
-        gridTemplateColumns:
-          "repeat(" +
-          rect.width +
-          ", minmax(" +
-          (width * 20) / 100 +
-          "px, 1fr))",
+        gridTemplateColumns: getTimeColumns(rect.width, width, printView),
       }}
     >
       {children}

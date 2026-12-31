@@ -4,7 +4,10 @@ import { HTML5Backend } from "react-dnd-html5-backend";
 import { useSelector } from "react-redux";
 import { level } from "@scout-planner/common/level";
 import { TimeIndicator } from "./TimeIndicator";
-import { getTimetableSettings } from "../helpers/TimetableSettings";
+import {
+  getTimetableSettings,
+  getTimeColumns,
+} from "../helpers/TimetableSettings";
 import { useMemo } from "react";
 import { Droppables } from "./Droppables";
 import { DateHeaders, GroupHeaders, TimeHeaders } from "./Headers";
@@ -57,18 +60,23 @@ export default function Timetable({
             (settings.days.length * settings.groupCnt + 1) +
             ", auto)",
           gridTemplateColumns:
-            "auto auto repeat(" +
-            settings.timeSpan * settings.timeHeaders.length +
-            ", minmax(" +
-            (width * 20) / 100 +
-            "px, 1fr))",
+            "auto auto " +
+            getTimeColumns(
+              settings.timeSpan * settings.timeHeaders.length,
+              width,
+              printView,
+            ),
         }}
       >
         {userLevel >= level.EDIT && <Droppables settings={settings} />}
         <TimeHeaders settings={settings} />
         <DateHeaders settings={settings} />
         <GroupHeaders settings={settings} />
-        <Blocks settings={settings} violations={violations} />
+        <Blocks
+          printView={printView}
+          settings={settings}
+          violations={violations}
+        />
         <TimeIndicator settings={settings} timeProvider={timeProvider} />
       </div>
       {!printView && <Tray settings={settings} />}
