@@ -5,7 +5,7 @@ import {
   parseDuration,
   parseTime,
 } from "./DateUtils";
-import { getTimetableSettings } from "./TimetableSettings";
+import { getTimetableSettings, getTimeColumns } from "./TimetableSettings";
 
 describe("getTimetableSettings()", () => {
   it("returns settings for now when there are no programs", () => {
@@ -154,5 +154,18 @@ describe("getTimetableSettings()", () => {
         parseTime("15:00"),
       ],
     });
+  });
+});
+
+describe("getTimeColumns()", () => {
+  it("keeps the configured minimum width on screen", () => {
+    expect(getTimeColumns(96, 200, false)).toBe(
+      "repeat(96, minmax(40px, 1fr))",
+    );
+  });
+
+  it("lets the timetable and its blocks shrink to the printed page", () => {
+    expect(getTimeColumns(96, 200, true)).toBe("repeat(96, minmax(0px, 1fr))");
+    expect(getTimeColumns(4, 200, true)).toBe("repeat(4, minmax(0px, 1fr))");
   });
 });

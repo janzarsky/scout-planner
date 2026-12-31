@@ -69,3 +69,8 @@ function roundDownToWholeHours(time) {
 function roundUpToWholeHours(time) {
   return time - (time % hour) + (time % hour !== 0 ? hour : 0);
 }
+
+export function getTimeColumns(count, width, printView) {
+  const minWidth = printView ? 0 : (width * 20) / 100;
+  return `repeat(${count}, minmax(${minWidth}px, 1fr))`;
+}
